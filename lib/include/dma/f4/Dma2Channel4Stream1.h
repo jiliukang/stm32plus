@@ -37,5 +37,10 @@ namespace stm32plus {
       }
   };
 
+  /**
+   * Types for the peripherals mapped to this channel
+   */
 
+  template<class... Features>
+  using Spi4TxDmaChannel = Dma2Channel4Stream1<Features...>;
 }

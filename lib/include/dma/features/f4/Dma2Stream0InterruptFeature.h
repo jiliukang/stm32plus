@@ -26,6 +26,7 @@ namespace stm32plus {
 
   typedef Dma2Stream0InterruptFeature Timer1TriggerDmaChannelInterruptFeature;
   typedef Dma2Stream0InterruptFeature Spi1RxDmaChannelInterruptFeature;
+  typedef Dma2Stream0InterruptFeature Spi4RxDmaChannelInterruptFeature;
   typedef Dma2Stream0InterruptFeature Adc3DmaChannelInterruptFeature;
   typedef Dma2Stream0InterruptFeature Adc1DmaChannelInterruptFeature;
 }

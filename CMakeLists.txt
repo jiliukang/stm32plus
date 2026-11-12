@@ -155,6 +155,9 @@ target_include_directories(stm32plus
 )
 
 if (fwlibOpt STREQUAL "f1")
+    target_include_directories(stm32plus
+            SYSTEM BEFORE PUBLIC
+            "lib/fwlib/f1/cmsis/Include")
 
 elseif (fwlibOpt STREQUAL "f4")
     target_include_directories(stm32plus

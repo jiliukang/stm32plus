@@ -99,6 +99,21 @@ namespace stm32plus {
   };
 
 
+  /**
+   * SPI2
+   */
+
+  template<>
+  struct ClockControl<PERIPHERAL_SPI4> {
+      static void On() {
+          RCC_APB2PeriphClockCmd(RCC_APB2Periph_SPI4, ENABLE);
+      }
+
+      static void Off() {
+          RCC_APB2PeriphClockCmd(RCC_APB1Periph_SPI2, DISABLE);
+      }
+  };
+
   /*
    * TIM1
    */
