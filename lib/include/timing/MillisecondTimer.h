@@ -6,7 +6,7 @@
 
 #pragma once
 
-
+#include "config/timer.h"
 /**
  * The stm32plus namespace is the top-level namespace for all classes in the library.
  */
@@ -29,19 +29,18 @@ namespace stm32plus {
       static void reset();
       static bool hasTimedOut(uint32_t start,uint32_t timeout);
       static uint32_t difference(uint32_t start);
+
+
+#ifdef USER_THREADX
+    static void onInterrupt(TimerEventType tet, uint8_t /* timerNumber */);
+
+      inline static Timer6<
+        Timer6InternalClockFeature, // the timer clock source is APB2 (APB on the F0)
+        Timer6InterruptFeature // gain access to interrupt functionality
+      > timer;
+#endif
   };
 
-
-  /**
-   * Get the current value of the systick counter.
-   * @return The current value of the counter.
-   */
-#ifdef USER_THREADX
-
-  // inline uint32_t MillisecondTimer::millis() {
-  //   return _counter;
-  // }
-#endif
 
 
   /**
